@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TO DO LISTS</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; text-align: center; padding: 40px; background-color: #f0f2f5; }
+        .box { max-width: 350px; margin: auto; border: none; padding: 25px; border-radius: 12px; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        /* Input Styling */
+        input { width: 65%; padding: 10px; border: 2px solid #ddd; border-radius: 6px; outline: none; }
+        input:focus { border-color: #4CAF50; }
+
+        /* Button Styling */
+        button { 
+            padding: 10px 15px; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 6px; 
+            font-weight: bold;
+            transition: transform 0.1s, background 0.3s;
+        }
+
+        /* Add Button - Green Theme */
+        #addBtn { background-color: #4CAF50; color: white; }
+        #addBtn:hover { background-color: #45a049; }
+        #addBtn:active { transform: scale(0.95); }
+
+        /* Delete Button - Red Theme */
+        .del { background-color: #ffeded; color: #ff5e5e; padding: 5px 10px; }
+        .del:hover { background-color: #ff5e5e; color: white; }
+
+        /* List Styling */
+        ul { list-style: none; padding: 0; margin-top: 20px; }
+        li { padding: 12px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; }
+        .text { cursor: pointer; flex-grow: 1; text-align: left; }
+        .done { text-decoration: line-through; color: #aaa; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h3>TO DO LISTS</h3>
+        <input type="text" id="taskInput" placeholder="New task...">
+        <button id="addBtn">Add</button>
+        <ul id="list"></ul>
+    </div>
+
+    <script>
+        const input = document.getElementById('taskInput');
+        const list = document.getElementById('list');
+        const button = document.getElementById('addBtn');
+
+        button.addEventListener('click', () => {
+            if (input.value.trim() === "") return;
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span class="text">${input.value}</span>
+                <button class="del">✕</button>
+            `;
+            
+            list.appendChild(li);
+            input.value = "";
+        });
+
+        list.addEventListener('click', (e) => {
+            if (e.target.classList.contains('text')) {
+                e.target.classList.toggle('done');
+            } else if (e.target.classList.contains('del')) {
+                e.target.parentElement.remove();
+            }
+        });
+    </script>
+
+</body>
+</html>
